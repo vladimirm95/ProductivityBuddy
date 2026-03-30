@@ -1,0 +1,145 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+
+<BorderPane xmlns:fx="http://javafx.com/fxml"
+            fx:controller="com.example.productivitybuddy.ui.ProcessDetailController"
+            prefWidth="500" prefHeight="500">
+
+    <!-- ═══════════════════════════════════════ -->
+    <!-- VRH: Naziv procesa                      -->
+    <!-- ═══════════════════════════════════════ -->
+    <top>
+        <VBox spacing="5">
+            <VBox.margin>
+                <Insets top="15" right="15" bottom="10" left="15"/>
+            </VBox.margin>
+
+            <Label fx:id="labelProcessName"
+                   text="Naziv procesa"
+                   style="-fx-font-size: 20px; -fx-font-weight: bold;"/>
+
+            <Label fx:id="labelPid"
+                   text="PID: "
+                   style="-fx-font-size: 13px; -fx-text-fill: gray;"/>
+
+            <Separator/>
+        </VBox>
+    </top>
+
+    <!-- ═══════════════════════════════════════ -->
+    <!-- CENTAR: Metrike i akcije                -->
+    <!-- ═══════════════════════════════════════ -->
+    <center>
+        <VBox spacing="15">
+            <VBox.margin>
+                <Insets top="10" right="15" bottom="10" left="15"/>
+            </VBox.margin>
+
+            <!-- Metrike u realnom vremenu -->
+            <GridPane hgap="20" vgap="10">
+
+                <Label text="CPU Usage:"
+                       style="-fx-font-weight: bold;"
+                       GridPane.columnIndex="0" GridPane.rowIndex="0"/>
+                <Label fx:id="labelCpu" text="0.0%"
+                       GridPane.columnIndex="1" GridPane.rowIndex="0"/>
+
+                <Label text="RAM Usage:"
+                       style="-fx-font-weight: bold;"
+                       GridPane.columnIndex="0" GridPane.rowIndex="1"/>
+                <Label fx:id="labelRam" text="0 MB"
+                       GridPane.columnIndex="1" GridPane.rowIndex="1"/>
+
+                <Label text="Rang (CPU):"
+                       style="-fx-font-weight: bold;"
+                       GridPane.columnIndex="0" GridPane.rowIndex="2"/>
+                <Label fx:id="labelRankCpu" text="- / -"
+                       GridPane.columnIndex="1" GridPane.rowIndex="2"/>
+
+                <Label text="Rang (RAM):"
+                       style="-fx-font-weight: bold;"
+                       GridPane.columnIndex="0" GridPane.rowIndex="3"/>
+                <Label fx:id="labelRankRam" text="- / -"
+                       GridPane.columnIndex="1" GridPane.rowIndex="3"/>
+
+                <Label text="Ukupno vreme:"
+                       style="-fx-font-weight: bold;"
+                       GridPane.columnIndex="0" GridPane.rowIndex="4"/>
+                <Label fx:id="labelTime" text="0s"
+                       GridPane.columnIndex="1" GridPane.rowIndex="4"/>
+
+                <Label text="Kategorija:"
+                       style="-fx-font-weight: bold;"
+                       GridPane.columnIndex="0" GridPane.rowIndex="5"/>
+                <Label fx:id="labelCategory" text="-"
+                       GridPane.columnIndex="1" GridPane.rowIndex="5"/>
+
+                <Label text="Status:"
+                       style="-fx-font-weight: bold;"
+                       GridPane.columnIndex="0" GridPane.rowIndex="6"/>
+                <Label fx:id="labelFreezeStatus" text="Aktivno"
+                       GridPane.columnIndex="1" GridPane.rowIndex="6"/>
+
+            </GridPane>
+
+            <Separator/>
+
+            <!-- Alias -->
+            <HBox spacing="10" alignment="CENTER_LEFT">
+                <Label text="Alias ime:"
+                       style="-fx-font-weight: bold;"/>
+                <TextField fx:id="fieldAlias"
+                           promptText="Unesite alias..."
+                           prefWidth="200"/>
+                <Button text="Primeni"
+                        onAction="#onSetAlias"/>
+            </HBox>
+
+            <!-- Promena kategorije -->
+            <HBox spacing="10" alignment="CENTER_LEFT">
+                <Label text="Kategorija:"
+                       style="-fx-font-weight: bold;"/>
+                <ComboBox fx:id="comboCategory" prefWidth="150"/>
+                <Button text="Primeni"
+                        onAction="#onSetCategory"/>
+            </HBox>
+
+        </VBox>
+    </center>
+
+    <!-- ═══════════════════════════════════════ -->
+    <!-- DOLE: Akcije i Back dugme               -->
+    <!-- ═══════════════════════════════════════ -->
+    <bottom>
+        <VBox spacing="10">
+            <VBox.margin>
+                <Insets top="5" right="15" bottom="15" left="15"/>
+            </VBox.margin>
+
+            <Separator/>
+
+            <HBox spacing="10" alignment="CENTER_LEFT">
+
+                <Button fx:id="btnFreeze"
+                        text="Freeze Tracking"
+                        prefWidth="150"
+                        style="-fx-background-color: #f39c12; -fx-text-fill: white;"
+                        onAction="#onFreezeTracking"/>
+
+                <Button text="Kill Process"
+                        prefWidth="150"
+                        style="-fx-background-color: #e74c3c; -fx-text-fill: white;"
+                        onAction="#onKillProcess"/>
+
+                <Button text="← Nazad"
+                        prefWidth="100"
+                        onAction="#onBack"/>
+
+            </HBox>
+        </VBox>
+    </bottom>
+
+</BorderPane>

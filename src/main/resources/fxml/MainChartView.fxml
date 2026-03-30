@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.chart.*?>
+<?import javafx.geometry.Insets?>
+
+<BorderPane xmlns:fx="http://javafx.com/fxml"
+            fx:controller="com.example.productivitybuddy.ui.MainChartController"
+            prefWidth="1000" prefHeight="700">
+
+    <!-- ═══════════════════════════════════════ -->
+    <!-- VRHU: Naslov                            -->
+    <!-- ═══════════════════════════════════════ -->
+    <top>
+        <Label text="Productivity Buddy"
+               style="-fx-font-size: 22px; -fx-font-weight: bold; -fx-padding: 15px;"/>
+    </top>
+
+    <!-- ═══════════════════════════════════════ -->
+    <!-- CENTAR: Tabela + Pie Chart              -->
+    <!-- ═══════════════════════════════════════ -->
+    <center>
+        <HBox spacing="10">
+            <HBox.margin>
+                <Insets top="10" right="10" bottom="10" left="10"/>
+            </HBox.margin>
+
+            <!-- Tabela procesa -->
+            <TableView fx:id="processTable" HBox.hgrow="ALWAYS">
+                <columns>
+                    <TableColumn fx:id="colName"     text="Ime procesa" prefWidth="160"/>
+                    <TableColumn fx:id="colPid"      text="PID"         prefWidth="70"/>
+                    <TableColumn fx:id="colCpu"      text="CPU%"        prefWidth="70"/>
+                    <TableColumn fx:id="colRam"      text="RAM (MB)"    prefWidth="80"/>
+                    <TableColumn fx:id="colCategory" text="Kategorija"  prefWidth="100"/>
+                    <TableColumn fx:id="colTime"     text="Vreme (s)"   prefWidth="90"/>
+                </columns>
+            </TableView>
+
+            <!-- Pie Chart -->
+            <PieChart fx:id="pieChart"
+                      title="Raspodela vremena"
+                      prefWidth="300"
+                      animated="false"/>
+        </HBox>
+    </center>
+
+    <!-- ═══════════════════════════════════════ -->
+    <!-- DOLE: Statistike + Dugmad              -->
+    <!-- ═══════════════════════════════════════ -->
+    <bottom>
+        <VBox spacing="10">
+            <VBox.margin>
+                <Insets top="5" right="10" bottom="10" left="10"/>
+            </VBox.margin>
+
+            <!-- Statistike po kategorijama -->
+            <HBox spacing="20" alignment="CENTER_LEFT">
+
+                <Label text="Work:" style="-fx-font-weight: bold;"/>
+                <Label fx:id="labelWork" text="0s"/>
+                <Button fx:id="btnDetailsWork" text="Details"
+                        onAction="#onDetailsWork"/>
+
+                <Label text="Fun:" style="-fx-font-weight: bold;"/>
+                <Label fx:id="labelFun" text="0s"/>
+                <Button fx:id="btnDetailsFun" text="Details"
+                        onAction="#onDetailsFun"/>
+
+                <Label text="Other:" style="-fx-font-weight: bold;"/>
+                <Label fx:id="labelOther" text="0s"/>
+                <Button fx:id="btnDetailsOther" text="Details"
+                        onAction="#onDetailsOther"/>
+
+
+            </HBox>
+
+            <!-- Separator -->
+            <Separator/>
+
+            <!-- Dugmad: Save, Load, Shutdown -->
+            <HBox spacing="15" alignment="CENTER_RIGHT">
+                <Button fx:id="btnSave"     text="Save"
+                        prefWidth="100" onAction="#onSave"/>
+                <Button fx:id="btnLoad"     text="Load"
+                        prefWidth="100" onAction="#onLoad"/>
+                <Button fx:id="btnShutdown" text="Shutdown"
+                        prefWidth="100"
+                        style="-fx-background-color: #e74c3c; -fx-text-fill: white;"
+                        onAction="#onShutdown"/>
+            </HBox>
+
+        </VBox>
+    </bottom>
+
+</BorderPane>

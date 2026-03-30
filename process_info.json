@@ -1,0 +1,480 @@
+{
+  "processes": [
+    {
+      "originalName": "svchost",
+      "aliasName": "svchost",
+      "category": "Uncategorized",
+      "isTrackingFreezed": false,
+      "totalTimeSeconds": 2146
+    },
+    {
+      "originalName": "taskhostw",
+      "aliasName": "taskhostw",
+      "category": "Uncategorized",
+      "isTrackingFreezed": false,
+      "totalTimeSeconds": 25
+    },
+    {
+      "originalName": "SecurityHealthSystray",
+      "aliasName": "SecurityHealthSystray",
+      "category": "Uncategorized",
+      "isTrackingFreezed": false,
+      "totalTimeSeconds": 26
+    },
+    {
+      "originalName": "msedgewebview2",
+      "aliasName": "msedgewebview2",
+      "category": "Uncategorized",
+      "isTrackingFreezed": false,
+      "totalTimeSeconds": 312
+    },
+    {
+      "originalName": "WidgetService",
+      "aliasName": "WidgetService",
+      "category": "Uncategorized",
+      "isTrackingFreezed": false,
+      "totalTimeSeconds": 26
+    },
+    {
+      "originalName": "RuntimeBroker",
+      "aliasName": "RuntimeBroker",
+      "category": "Uncategorized",
+      "isTrackingFreezed": false,
+      "totalTimeSeconds": 52
+    },
+    {
+      "originalName": "chrome",
+      "aliasName": "chrome",
+      "category": "Uncategorized",
+      "isTrackingFreezed": false,
+      "totalTimeSeconds": 439
+    },
+    {
+      "originalName": "NVDisplay.Container",
+      "aliasName": "NVDisplay.Container",
+      "category": "Uncategorized",
+      "isTrackingFreezed": false,
+      "totalTimeSeconds": 51
+    },
+    {
+      "originalName": "Secure System",
+      "aliasName": "Secure System",
+      "category": "Uncategorized",
+      "isTrackingFreezed": false,
+      "totalTimeSeconds": 26
+    },
+    {
+      "originalName": "Discord",
+      "aliasName": "Discord",
+      "category": "Uncategorized",
+      "isTrackingFreezed": false,
+      "totalTimeSeconds": 156
+    },
+    {
+      "originalName": "FileSyncHelper",
+      "aliasName": "FileSyncHelper",
+      "category": "Uncategorized",
+      "isTrackingFreezed": false,
+      "totalTimeSeconds": 26
+    },
+    {
+      "originalName": "SecurityHealthService",
+      "aliasName": "SecurityHealthService",
+      "category": "Uncategorized",
+      "isTrackingFreezed": false,
+      "totalTimeSeconds": 26
+    },
+    {
+      "originalName": "pg_ctl",
+      "aliasName": "pg_ctl",
+      "category": "Uncategorized",
+      "isTrackingFreezed": false,
+      "totalTimeSeconds": 26
+    },
+    {
+      "originalName": "csrss",
+      "aliasName": "csrss",
+      "category": "Uncategorized",
+      "isTrackingFreezed": false,
+      "totalTimeSeconds": 52
+    },
+    {
+      "originalName": "conhost",
+      "aliasName": "conhost",
+      "category": "Uncategorized",
+      "isTrackingFreezed": false,
+      "totalTimeSeconds": 156
+    },
+    {
+      "originalName": "NisSrv",
+      "aliasName": "NisSrv",
+      "category": "Uncategorized",
+      "isTrackingFreezed": false,
+      "totalTimeSeconds": 26
+    },
+    {
+      "originalName": "FileCoAuth",
+      "aliasName": "FileCoAuth",
+      "category": "Uncategorized",
+      "isTrackingFreezed": false,
+      "totalTimeSeconds": 26
+    },
+    {
+      "originalName": "postgres",
+      "aliasName": "postgres",
+      "category": "Uncategorized",
+      "isTrackingFreezed": false,
+      "totalTimeSeconds": 258
+    },
+    {
+      "originalName": "msedge",
+      "aliasName": "msedge",
+      "category": "Uncategorized",
+      "isTrackingFreezed": false,
+      "totalTimeSeconds": 130
+    },
+    {
+      "originalName": "Memory Compression",
+      "aliasName": "Memory Compression",
+      "category": "Uncategorized",
+      "isTrackingFreezed": false,
+      "totalTimeSeconds": 26
+    },
+    {
+      "originalName": "AppActions",
+      "aliasName": "AppActions",
+      "category": "Uncategorized",
+      "isTrackingFreezed": false,
+      "totalTimeSeconds": 26
+    },
+    {
+      "originalName": "ShellExperienceHost",
+      "aliasName": "ShellExperienceHost",
+      "category": "Uncategorized",
+      "isTrackingFreezed": false,
+      "totalTimeSeconds": 26
+    },
+    {
+      "originalName": "MpDefenderCoreService",
+      "aliasName": "MpDefenderCoreService",
+      "category": "Uncategorized",
+      "isTrackingFreezed": false,
+      "totalTimeSeconds": 26
+    },
+    {
+      "originalName": "lsass",
+      "aliasName": "lsass",
+      "category": "Uncategorized",
+      "isTrackingFreezed": false,
+      "totalTimeSeconds": 26
+    },
+    {
+      "originalName": "SearchFilterHost",
+      "aliasName": "SearchFilterHost",
+      "category": "Uncategorized",
+      "isTrackingFreezed": false,
+      "totalTimeSeconds": 52
+    },
+    {
+      "originalName": "full-line-inference",
+      "aliasName": "full-line-inference",
+      "category": "Uncategorized",
+      "isTrackingFreezed": false,
+      "totalTimeSeconds": 26
+    },
+    {
+      "originalName": "sihost",
+      "aliasName": "sihost",
+      "category": "Uncategorized",
+      "isTrackingFreezed": false,
+      "totalTimeSeconds": 26
+    },
+    {
+      "originalName": "armsvc",
+      "aliasName": "armsvc",
+      "category": "Uncategorized",
+      "isTrackingFreezed": false,
+      "totalTimeSeconds": 26
+    },
+    {
+      "originalName": "M365Copilot",
+      "aliasName": "M365Copilot",
+      "category": "Uncategorized",
+      "isTrackingFreezed": false,
+      "totalTimeSeconds": 26
+    },
+    {
+      "originalName": "audiodg",
+      "aliasName": "audiodg",
+      "category": "Uncategorized",
+      "isTrackingFreezed": false,
+      "totalTimeSeconds": 26
+    },
+    {
+      "originalName": "spoolsv",
+      "aliasName": "spoolsv",
+      "category": "Uncategorized",
+      "isTrackingFreezed": false,
+      "totalTimeSeconds": 26
+    },
+    {
+      "originalName": "AggregatorHost",
+      "aliasName": "AggregatorHost",
+      "category": "Uncategorized",
+      "isTrackingFreezed": false,
+      "totalTimeSeconds": 26
+    },
+    {
+      "originalName": "MsMpEng",
+      "aliasName": "MsMpEng",
+      "category": "Uncategorized",
+      "isTrackingFreezed": false,
+      "totalTimeSeconds": 26
+    },
+    {
+      "originalName": "Idle",
+      "aliasName": "Idle",
+      "category": "Uncategorized",
+      "isTrackingFreezed": false,
+      "totalTimeSeconds": 26
+    },
+    {
+      "originalName": "wslservice",
+      "aliasName": "wslservice",
+      "category": "Uncategorized",
+      "isTrackingFreezed": false,
+      "totalTimeSeconds": 26
+    },
+    {
+      "originalName": "OneDrive",
+      "aliasName": "OneDrive",
+      "category": "Uncategorized",
+      "isTrackingFreezed": false,
+      "totalTimeSeconds": 26
+    },
+    {
+      "originalName": "explorer",
+      "aliasName": "explorer",
+      "category": "Uncategorized",
+      "isTrackingFreezed": false,
+      "totalTimeSeconds": 26
+    },
+    {
+      "originalName": "atiesrxx",
+      "aliasName": "atiesrxx",
+      "category": "Uncategorized",
+      "isTrackingFreezed": false,
+      "totalTimeSeconds": 26
+    },
+    {
+      "originalName": "idea64",
+      "aliasName": "idea64",
+      "category": "Uncategorized",
+      "isTrackingFreezed": false,
+      "totalTimeSeconds": 25
+    },
+    {
+      "originalName": "OfficeClickToRun",
+      "aliasName": "OfficeClickToRun",
+      "category": "Uncategorized",
+      "isTrackingFreezed": false,
+      "totalTimeSeconds": 26
+    },
+    {
+      "originalName": "SearchIndexer",
+      "aliasName": "SearchIndexer",
+      "category": "Uncategorized",
+      "isTrackingFreezed": false,
+      "totalTimeSeconds": 25
+    },
+    {
+      "originalName": "StartMenuExperienceHost",
+      "aliasName": "StartMenuExperienceHost",
+      "category": "Uncategorized",
+      "isTrackingFreezed": false,
+      "totalTimeSeconds": 26
+    },
+    {
+      "originalName": "SearchProtocolHost",
+      "aliasName": "SearchProtocolHost",
+      "category": "Uncategorized",
+      "isTrackingFreezed": false,
+      "totalTimeSeconds": 26
+    },
+    {
+      "originalName": "java",
+      "aliasName": "java",
+      "category": "Uncategorized",
+      "isTrackingFreezed": false,
+      "totalTimeSeconds": 78
+    },
+    {
+      "originalName": "SDXHelper",
+      "aliasName": "SDXHelper",
+      "category": "Uncategorized",
+      "isTrackingFreezed": false,
+      "totalTimeSeconds": 26
+    },
+    {
+      "originalName": "LsaIso",
+      "aliasName": "LsaIso",
+      "category": "Uncategorized",
+      "isTrackingFreezed": false,
+      "totalTimeSeconds": 26
+    },
+    {
+      "originalName": "MicrosoftStartFeedProvider",
+      "aliasName": "MicrosoftStartFeedProvider",
+      "category": "Uncategorized",
+      "isTrackingFreezed": false,
+      "totalTimeSeconds": 26
+    },
+    {
+      "originalName": "WidgetBoard",
+      "aliasName": "WidgetBoard",
+      "category": "Uncategorized",
+      "isTrackingFreezed": false,
+      "totalTimeSeconds": 26
+    },
+    {
+      "originalName": "dwm",
+      "aliasName": "dwm",
+      "category": "Uncategorized",
+      "isTrackingFreezed": false,
+      "totalTimeSeconds": 26
+    },
+    {
+      "originalName": "dasHost",
+      "aliasName": "dasHost",
+      "category": "Uncategorized",
+      "isTrackingFreezed": false,
+      "totalTimeSeconds": 26
+    },
+    {
+      "originalName": "AdobeCollabSync",
+      "aliasName": "AdobeCollabSync",
+      "category": "Uncategorized",
+      "isTrackingFreezed": false,
+      "totalTimeSeconds": 51
+    },
+    {
+      "originalName": "vmcompute",
+      "aliasName": "vmcompute",
+      "category": "Uncategorized",
+      "isTrackingFreezed": false,
+      "totalTimeSeconds": 26
+    },
+    {
+      "originalName": "fsnotifier",
+      "aliasName": "fsnotifier",
+      "category": "Uncategorized",
+      "isTrackingFreezed": false,
+      "totalTimeSeconds": 26
+    },
+    {
+      "originalName": "CrossDeviceResume",
+      "aliasName": "CrossDeviceResume",
+      "category": "Uncategorized",
+      "isTrackingFreezed": false,
+      "totalTimeSeconds": 26
+    },
+    {
+      "originalName": "escsvc64",
+      "aliasName": "escsvc64",
+      "category": "Uncategorized",
+      "isTrackingFreezed": false,
+      "totalTimeSeconds": 25
+    },
+    {
+      "originalName": "atieclxx",
+      "aliasName": "atieclxx",
+      "category": "Uncategorized",
+      "isTrackingFreezed": false,
+      "totalTimeSeconds": 26
+    },
+    {
+      "originalName": "Copilot",
+      "aliasName": "Copilot",
+      "category": "Uncategorized",
+      "isTrackingFreezed": false,
+      "totalTimeSeconds": 26
+    },
+    {
+      "originalName": "fontdrvhost",
+      "aliasName": "fontdrvhost",
+      "category": "Work",
+      "isTrackingFreezed": false,
+      "totalTimeSeconds": 51
+    },
+    {
+      "originalName": "Registry",
+      "aliasName": "Registry",
+      "category": "Uncategorized",
+      "isTrackingFreezed": false,
+      "totalTimeSeconds": 26
+    },
+    {
+      "originalName": "winlogon",
+      "aliasName": "winlogon",
+      "category": "Uncategorized",
+      "isTrackingFreezed": false,
+      "totalTimeSeconds": 26
+    },
+    {
+      "originalName": "services",
+      "aliasName": "services",
+      "category": "Uncategorized",
+      "isTrackingFreezed": false,
+      "totalTimeSeconds": 26
+    },
+    {
+      "originalName": "SearchHost",
+      "aliasName": "SearchHost",
+      "category": "Uncategorized",
+      "isTrackingFreezed": false,
+      "totalTimeSeconds": 26
+    },
+    {
+      "originalName": "amdfendrsr",
+      "aliasName": "amdfendrsr",
+      "category": "Uncategorized",
+      "isTrackingFreezed": false,
+      "totalTimeSeconds": 26
+    },
+    {
+      "originalName": "System",
+      "aliasName": "System",
+      "category": "Uncategorized",
+      "isTrackingFreezed": false,
+      "totalTimeSeconds": 26
+    },
+    {
+      "originalName": "ShellHost",
+      "aliasName": "ShellHost",
+      "category": "Uncategorized",
+      "isTrackingFreezed": false,
+      "totalTimeSeconds": 26
+    },
+    {
+      "originalName": "ctfmon",
+      "aliasName": "ctfmon",
+      "category": "Uncategorized",
+      "isTrackingFreezed": false,
+      "totalTimeSeconds": 26
+    },
+    {
+      "originalName": "wininit",
+      "aliasName": "wininit",
+      "category": "Uncategorized",
+      "isTrackingFreezed": false,
+      "totalTimeSeconds": 26
+    },
+    {
+      "originalName": "smss",
+      "aliasName": "smss",
+      "category": "Uncategorized",
+      "isTrackingFreezed": false,
+      "totalTimeSeconds": 26
+    }
+  ]
+}
