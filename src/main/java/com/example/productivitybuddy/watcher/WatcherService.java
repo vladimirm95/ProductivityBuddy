@@ -3,20 +3,12 @@ package com.example.productivitybuddy.watcher;
 import com.example.productivitybuddy.config.AppConfig;
 import com.example.productivitybuddy.executor.FileExecutorService;
 
-import java.io.IOException;
-import java.nio.file.FileSystems;
 import java.nio.file.Path;
 import java.nio.file.Paths;
-import java.nio.file.StandardWatchEventKinds;
-import java.nio.file.WatchEvent;
-import java.nio.file.WatchKey;
-import java.nio.file.WatchService;
-import java.util.concurrent.TimeUnit;
+import java.util.concurrent.BlockingQueue;
+import java.util.concurrent.LinkedBlockingQueue;
 
-/**
- * Prati izmene u process_info.json fajlu u realnom vremenu.
- * Ignorišemo izmene koje je aplikacija sama napravila (selfWriting flag).
- */
+
 public class WatcherService {
 
     private static final WatcherService INSTANCE = new WatcherService();
@@ -25,8 +17,13 @@ public class WatcherService {
     private final FileExecutorService fileExecutorService =
             FileExecutorService.getInstance();
 
-    private Thread watcherThread;
-    private volatile boolean running = false;
+    private final BlockingQueue<Path> changedFiles =
+            new LinkedBlockingQueue<>(10);
+
+    private WatcherProducer producer;
+    private WatcherConsumer consumer;
+    private Thread producerThread;
+    private Thread consumerThread;
 
     private WatcherService() {
     }
@@ -36,123 +33,30 @@ public class WatcherService {
     }
 
     public void start() {
-        running = true;
+        Path filePath = Paths.get(config.getMappingFile()).toAbsolutePath();
 
-        watcherThread = new Thread(new Runnable() {
-            @Override
-            public void run() {
-                watchFile();
-            }
-        });
+        producer = new WatcherProducer(changedFiles, filePath.getParent(), filePath.getFileName().toString());
+        consumer = new WatcherConsumer(changedFiles, fileExecutorService, config.getMappingFile());
 
-        watcherThread.setDaemon(true);
-        watcherThread.setName("WatcherService-Thread");
-        watcherThread.start();
+        producerThread = new Thread(producer);
+        producerThread.setName("WatcherService-Producer");
+        producerThread.setDaemon(true);
+        producerThread.start();
+
+        consumerThread = new Thread(consumer);
+        consumerThread.setName("WatcherService-Consumer");
+        consumerThread.setDaemon(true);
+        consumerThread.start();
 
         System.out.println("WatcherService pokrenut. Prati: "
                 + config.getMappingFile());
     }
 
-    private void watchFile() {
-        String mappingFilePath = config.getMappingFile();
-        Path filePath = Paths.get(mappingFilePath).toAbsolutePath();
-        Path directoryPath = filePath.getParent();
-
-        if (directoryPath == null) {
-            System.err.println("WatcherService: ne mogu odrediti direktorijum.");
-            return;
-        }
-
-        String watchedFileName = filePath.getFileName().toString();
-        WatchService watchService = null;
-
-        try {
-            watchService = FileSystems.getDefault().newWatchService();
-
-            directoryPath.register(
-                    watchService,
-                    StandardWatchEventKinds.ENTRY_MODIFY
-            );
-
-            System.out.println("WatcherService prati direktorijum: "
-                    + directoryPath);
-
-            while (running) {
-                WatchKey watchKey;
-
-                try {
-                    watchKey = watchService.poll(1, TimeUnit.SECONDS);
-                } catch (InterruptedException e) {
-                    System.out.println("WatcherService prekinut.");
-                    Thread.currentThread().interrupt();
-                    break;
-                }
-
-                if (watchKey == null) {
-                    continue;
-                }
-
-                for (WatchEvent<?> event : watchKey.pollEvents()) {
-                    WatchEvent.Kind<?> eventKind = event.kind();
-
-                    if (eventKind == StandardWatchEventKinds.OVERFLOW) {
-                        continue;
-                    }
-
-                    WatchEvent<Path> pathEvent = (WatchEvent<Path>) event;
-                    String changedFileName = pathEvent.context()
-                            .getFileName().toString();
-
-                    if (changedFileName.equals(watchedFileName)) {
-                        System.out.println("WatcherService: detektovana izmena u "
-                                + watchedFileName);
-                        handleFileChanged();
-                    }
-                }
-
-                boolean valid = watchKey.reset();
-                if (!valid) {
-                    System.err.println("WatcherService: WatchKey više nije validan.");
-                    break;
-                }
-            }
-
-        } catch (IOException e) {
-            System.err.println("WatcherService greška: " + e.getMessage());
-        } finally {
-            if (watchService != null) {
-                try {
-                    watchService.close();
-                } catch (IOException e) {
-                    System.err.println("WatcherService: greška pri zatvaranju: "
-                            + e.getMessage());
-                }
-            }
-            System.out.println("WatcherService zaustavljen.");
-        }
-    }
-
-    private void handleFileChanged() {
-        try {
-            Thread.sleep(200);
-        } catch (InterruptedException e) {
-            Thread.currentThread().interrupt();
-        }
-
-        // Ignorišemo izmene koje je sama aplikacija napravila
-        if (fileExecutorService.isSelfWriting()) {
-            System.out.println("WatcherService: ignorišemo sopstveni upis.");
-            return;
-        }
-
-        fileExecutorService.loadFromFileAsync(config.getMappingFile());
-    }
-
     public void stop() {
-        running = false;
-        if (watcherThread != null) {
-            watcherThread.interrupt();
-        }
+        producer.stop();
+        consumer.stop();
+        producerThread.interrupt();
+        consumerThread.interrupt();
         System.out.println("WatcherService zaustavlja se...");
     }
 }

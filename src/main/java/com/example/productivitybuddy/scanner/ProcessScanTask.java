@@ -17,7 +17,7 @@ public class ProcessScanTask extends RecursiveAction {
     private final int fromIndex;
     private final int toIndex;
     private final ProcessRegistry registry;
-    private final OperatingSystem operatingSystem;
+    private final OperatingSystem os;
 
     public ProcessScanTask(List<OSProcess> processList, int fromIndex,
                            int toIndex, OperatingSystem operatingSystem) {
@@ -25,7 +25,7 @@ public class ProcessScanTask extends RecursiveAction {
         this.fromIndex = fromIndex;
         this.toIndex = toIndex;
         this.registry = ProcessRegistry.getInstance();
-        this.operatingSystem = operatingSystem;
+        this.os = operatingSystem;
     }
 
     @Override
@@ -38,9 +38,9 @@ public class ProcessScanTask extends RecursiveAction {
             int mid = fromIndex + count / 2;
 
             ProcessScanTask leftTask = new ProcessScanTask(
-                    processList, fromIndex, mid, operatingSystem);
+                    processList, fromIndex, mid, os);
             ProcessScanTask rightTask = new ProcessScanTask(
-                    processList, mid, toIndex, operatingSystem);
+                    processList, mid, toIndex, os);
 
             leftTask.fork();
             rightTask.compute();
@@ -74,10 +74,10 @@ public class ProcessScanTask extends RecursiveAction {
 
         long startTime = osProcess.getStartTime();
 
-        // --- CPU ---
+        // CPU
         double cpuUsage = 0.0;
         try {
-            OSProcess freshProcess = operatingSystem.getProcess((int) pid);
+            OSProcess freshProcess = os.getProcess((int) pid);
             if (freshProcess != null) {
                 cpuUsage = freshProcess
                         .getProcessCpuLoadBetweenTicks(osProcess) * 100.0;
@@ -85,8 +85,7 @@ public class ProcessScanTask extends RecursiveAction {
         } catch (Exception e) {
             cpuUsage = 0.0;
         }
-
-        // --- RAM ---
+        // RAM
         long ramUsageMB = 0;
         try {
             ramUsageMB = osProcess.getResidentSetSize() / (1024 * 1024);
@@ -94,21 +93,20 @@ public class ProcessScanTask extends RecursiveAction {
             ramUsageMB = 0;
         }
 
-        // Tražimo po imenu I pid-u — svaki chrome proces je jedinstven
         ProcessInfo existing = registry.getProcess(processName, pid);
 
         if (existing != null) {
-            // Isti proces (isto ime, isti PID) — samo ažuriramo metrike
+            // azuriram
             existing.setCpuUsage(cpuUsage);
             existing.setRamUsageMB(ramUsageMB);
 
         } else {
-            // Nov proces — kreiramo ga
+
             ProcessInfo newProcess = new ProcessInfo(pid, processName, startTime);
             newProcess.setCpuUsage(cpuUsage);
             newProcess.setRamUsageMB(ramUsageMB);
 
-            // Proveravamo pending mapping
+            // Proveravam pending
             ProcessInfoDto pending = registry.getPendingMapping(processName);
             if (pending != null) {
                 newProcess.setAliasName(pending.aliasName);
@@ -118,10 +116,9 @@ public class ProcessScanTask extends RecursiveAction {
                 registry.removePendingMapping(processName);
             }
 
-            // putIfAbsent sprečava race condition između ForkJoin niti
             ProcessInfo winner = registry.putIfAbsent(newProcess);
             if (winner != null) {
-                // Druga nit je bila brža — samo ažuriramo metrike
+                // Druga nit je bila brza onda samo azuriranje
                 winner.setCpuUsage(cpuUsage);
                 winner.setRamUsageMB(ramUsageMB);
             }

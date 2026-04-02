@@ -1,6 +1,5 @@
 package com.example.productivitybuddy.ui;
 
-import com.example.productivitybuddy.main.DaemonThreadFactory;
 import com.example.productivitybuddy.model.ProcessInfo;
 import com.example.productivitybuddy.registry.ProcessRegistry;
 import javafx.application.Platform;
@@ -53,9 +52,7 @@ public class ProcessDetailController {
     }
 
     private void startUiRefresh() {
-        uiRefreshScheduler = Executors.newSingleThreadScheduledExecutor(
-                new DaemonThreadFactory("ProcessDetail-UIRefresh")
-        );
+        uiRefreshScheduler = Executors.newSingleThreadScheduledExecutor();
 
         uiRefreshScheduler.scheduleAtFixedRate(
                 new Runnable() {
@@ -79,12 +76,11 @@ public class ProcessDetailController {
     }
 
     private void refreshMetrics(int rankCpu, int rankRam, int total) {
-        // Proveravamo da li proces još postoji
+
         ProcessInfo fresh = registry.getProcess(
                 processInfo.getOriginalName(), processInfo.getPid());
 
         if (fresh == null) {
-            // Proces se ugasio — zaustavljamo refresh i zatvaramo prozor
             stopUiRefresh();
             labelFreezeStatus.setText("Proces ugašen");
             labelFreezeStatus.setStyle("-fx-text-fill: red;");
@@ -100,11 +96,11 @@ public class ProcessDetailController {
         labelProcessName.setText(fresh.getAliasName());
 
         if (fresh.isTrackingFrozen()) {
-            labelFreezeStatus.setText("❄ Zamrznuto");
+            labelFreezeStatus.setText(" Zamrznuto");
             labelFreezeStatus.setStyle("-fx-text-fill: #3498db;");
             btnFreeze.setText("Unfreeze Tracking");
         } else {
-            labelFreezeStatus.setText("● Aktivno");
+            labelFreezeStatus.setText(" Aktivno");
             labelFreezeStatus.setStyle("-fx-text-fill: green;");
             btnFreeze.setText("Freeze Tracking");
         }
@@ -152,7 +148,6 @@ public class ProcessDetailController {
     private void onSetAlias() {
         String alias = fieldAlias.getText().trim();
         if (!alias.isEmpty()) {
-            // Postavlja alias za SVE instance sa istim imenom
             registry.setAliasForName(processInfo.getOriginalName(), alias);
             labelProcessName.setText(alias);
         }
@@ -162,7 +157,6 @@ public class ProcessDetailController {
     private void onSetCategory() {
         String category = comboCategory.getValue();
         if (category != null) {
-            // Postavlja kategoriju za SVE instance sa istim imenom
             registry.setCategoryForName(processInfo.getOriginalName(), category);
             labelCategory.setText(category);
         }
@@ -185,8 +179,6 @@ public class ProcessDetailController {
                         processInfo.getOriginalName(),
                         processInfo.getPid()
                 );
-                // Gasimo refresh PRVO, pa zatvaramo prozor iz UI niti
-                stopUiRefresh();
                 Platform.runLater(new Runnable() {
                     @Override
                     public void run() {

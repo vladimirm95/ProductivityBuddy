@@ -23,7 +23,7 @@ public class ProcessRegistry {
     private final ConcurrentHashMap<String, ProcessInfo> processMap
             = new ConcurrentHashMap<>();
 
-    // Ovo koristimo da svi "chrome" procesi dele istu kategoriju
+    //"chrome" procesi dele istu kategoriju
     private final ConcurrentHashMap<String, String> categoryByName
             = new ConcurrentHashMap<>();
     private final ConcurrentHashMap<String, String> aliasByName
@@ -81,10 +81,6 @@ public class ProcessRegistry {
     //kopija
     public List<ProcessInfo> getAllProcesses() {
         return new ArrayList<>(processMap.values());
-    }
-
-    public int getProcessCount() {
-        return processMap.size();
     }
 
    //svi chrome npr postaju work

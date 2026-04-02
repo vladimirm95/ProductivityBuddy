@@ -8,7 +8,7 @@ public class ProcessInfoDto {
     public boolean isTrackingFreezed;
     public long totalTimeSeconds;
 
-    // Prazan konstruktor potreban Gson-u
+
     public ProcessInfoDto() {
     }
 

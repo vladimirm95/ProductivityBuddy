@@ -83,7 +83,12 @@ public class CategoryViewController {
     }
 
     private void startUiRefresh() {
-        uiRefreshScheduler = Executors.newSingleThreadScheduledExecutor();
+        uiRefreshScheduler = Executors.newSingleThreadScheduledExecutor(r -> {
+            Thread t = new Thread(r);
+            t.setName("CategoryView-UIRefresh");
+            t.setDaemon(true);
+            return t;
+        });
 
         uiRefreshScheduler.scheduleAtFixedRate(
                 new Runnable() {
@@ -92,13 +97,16 @@ public class CategoryViewController {
                         List<ProcessInfo> allProcesses = registry.getAllProcesses();
                         List<ProcessInfo> filtered = filterByCategory(allProcesses);
                         List<ProcessInfo> aggregated = aggregateByName(filtered);
+
+                        List<ProcessInfo> sortedAll = sortByTime(aggregated);
+
                         List<ProcessInfo> top10 = getTop10ByTime(aggregated);
                         long totalTime = calculateTotalTime(aggregated);
 
                         Platform.runLater(new Runnable() {
                             @Override
                             public void run() {
-                                refreshTable(aggregated);
+                                refreshTable(sortedAll);
                                 refreshBarChart(top10);
                                 labelTotalTime.setText("Ukupno vreme: "
                                         + formatTime(totalTime));
@@ -153,9 +161,8 @@ public class CategoryViewController {
         return new ArrayList<>(byName.values());
     }
 
-    private List<ProcessInfo> getTop10ByTime(List<ProcessInfo> processes) {
+    private List<ProcessInfo> sortByTime(List<ProcessInfo> processes) {
         List<ProcessInfo> sorted = new ArrayList<>(processes);
-
         Collections.sort(sorted, new Comparator<ProcessInfo>() {
             @Override
             public int compare(ProcessInfo first, ProcessInfo second) {
@@ -165,7 +172,11 @@ public class CategoryViewController {
                 );
             }
         });
+        return sorted;
+    }
 
+    private List<ProcessInfo> getTop10ByTime(List<ProcessInfo> processes) {
+        List<ProcessInfo> sorted = sortByTime(processes);
         int limit = Math.min(10, sorted.size());
         return new ArrayList<>(sorted.subList(0, limit));
     }
@@ -178,9 +189,9 @@ public class CategoryViewController {
         return total;
     }
 
-    private void refreshTable(List<ProcessInfo> aggregated) {
+    private void refreshTable(List<ProcessInfo> sorted) {
         tableData.clear();
-        tableData.addAll(aggregated);
+        tableData.addAll(sorted);
     }
 
     private void refreshBarChart(List<ProcessInfo> top10) {
@@ -191,10 +202,10 @@ public class CategoryViewController {
 
         for (ProcessInfo p : top10) {
             String name = p.getAliasName();
-            if (name != null && name.length() > 12) {
-                name = name.substring(0, 12) + "...";
-            } else if (name == null) {
+            if (name == null) {
                 name = p.getOriginalName();
+            } else if (name.length() > 12) {
+                name = name.substring(0, 12) + "...";
             }
             series.getData().add(new XYChart.Data<>(
                     name,

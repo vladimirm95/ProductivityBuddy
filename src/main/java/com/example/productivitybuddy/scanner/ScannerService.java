@@ -1,14 +1,12 @@
 package com.example.productivitybuddy.scanner;
 
 import com.example.productivitybuddy.config.AppConfig;
-import com.example.productivitybuddy.main.DaemonThreadFactory;
 import com.example.productivitybuddy.model.ProcessInfo;
 import com.example.productivitybuddy.registry.ProcessRegistry;
 import oshi.SystemInfo;
 import oshi.software.os.OSProcess;
 import oshi.software.os.OperatingSystem;
 
-import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
@@ -16,11 +14,7 @@ import java.util.concurrent.Executors;
 import java.util.concurrent.ForkJoinPool;
 import java.util.concurrent.ScheduledExecutorService;
 import java.util.concurrent.TimeUnit;
-
-/**
- * Periodično skenira sve aktivne procese koristeći OSHI i ForkJoinPool.
- * Nakon skeniranja, čisti procese koji su se ugasili iz registry-ja.
- */
+// i ciscenje dabome
 public class ScannerService {
 
     private static final ScannerService INSTANCE = new ScannerService();
@@ -43,9 +37,7 @@ public class ScannerService {
 
     public void start() {
         forkJoinPool = new ForkJoinPool();
-        scheduler = Executors.newSingleThreadScheduledExecutor(
-                new DaemonThreadFactory("ScannerService-Scheduler")
-        );
+        scheduler = Executors.newSingleThreadScheduledExecutor();
 
         int intervalMs = config.getMonitorIntervalMs();
 
@@ -61,7 +53,6 @@ public class ScannerService {
                 TimeUnit.MILLISECONDS
         );
 
-        System.out.println("ScannerService pokrenut. Interval: " + intervalMs + " ms");
     }
 
     private void runScan() {
@@ -76,8 +67,7 @@ public class ScannerService {
                     currentProcessList, 0,
                     currentProcessList.size(), operatingSystem
             );
-            forkJoinPool.invoke(rootTask);
-
+            forkJoinPool.invoke(rootTask); //blokiraj!
             removeDeadProcesses(currentProcessList);
 
         } catch (Exception e) {
@@ -85,13 +75,8 @@ public class ScannerService {
         }
     }
 
-    /**
-     * Uklanja iz registry-ja procese koji više nisu aktivni.
-     * Poredi po "ime_pid" ključu — ispravno radi sa višestrukim
-     * instancama istog procesa (chrome, svchost itd.)
-     */
     private void removeDeadProcesses(List<OSProcess> activeProcesses) {
-        // Skupljamo aktivne "ime_pid" parove
+
         Set<String> activeKeys = new HashSet<>();
         for (OSProcess osProcess : activeProcesses) {
             if (osProcess != null && osProcess.getName() != null) {
@@ -99,9 +84,7 @@ public class ScannerService {
                 activeKeys.add(key);
             }
         }
-
-        // Brišemo iz registry-ja sve koji nisu u aktivnoj listi
-        // Radimo na kopiji da ne bismo dobili ConcurrentModificationException
+        // brisem iz registry
         List<ProcessInfo> allRegistered = registry.getAllProcesses();
         for (ProcessInfo processInfo : allRegistered) {
             String key = processInfo.getOriginalName() + "_" + processInfo.getPid();

@@ -10,7 +10,6 @@ import java.util.Properties;
 
 /**
  * Učitava i čuva konfiguraciju iz config.properties fajla.
- * Singleton - jedna instanca za celu aplikaciju.
  */
 public class AppConfig {
 
@@ -33,10 +32,6 @@ public class AppConfig {
         return INSTANCE;
     }
 
-    /**
-     * Čita config.properties i popunjava polja.
-     * Poziva se jednom pri pokretanju aplikacije.
-     */
     public void load() {
         Properties properties = new Properties();
 
@@ -46,17 +41,15 @@ public class AppConfig {
             fileInputStream.close();
         } catch (IOException e) {
             System.err.println("Nije moguće učitati config.properties: " + e.getMessage());
-            System.err.println("Koristiće se podrazumevane vrednosti.");
-            loadDefaults();
             return;
         }
 
-        // Čitanje osnovnih vrednosti
+        // citanje osnove
         monitorIntervalMs = Integer.parseInt(properties.getProperty("monitor.interval", "3000"));
         mappingFile = properties.getProperty("mapping.file", "process_info.json");
         snapshotIntervalSeconds = Integer.parseInt(properties.getProperty("snapshot.interval", "60"));
 
-        // Čitanje fiksnih vremena za snapshot (snapshot.fixed_time_1, snapshot.fixed_time_2, ...)
+        // citanje fiksnih vremena za snapshot (snapshot.fixed_time_1, snapshot.fixed_time_2, ...)
         fixedSnapshotTimes.clear();
         int index = 1;
         while (true) {
@@ -85,17 +78,6 @@ public class AppConfig {
         System.out.println("  snapshot.interval= " + snapshotIntervalSeconds + " s");
         System.out.println("  fiksna vremena   = " + fixedSnapshotTimes);
     }
-
-    /**
-     * Podrazumevane vrednosti ako config.properties ne postoji.
-     */
-    private void loadDefaults() {
-        monitorIntervalMs = 3000;
-        mappingFile = "process_info.json";
-        snapshotIntervalSeconds = 60;
-        fixedSnapshotTimes = new ArrayList<>();
-    }
-
 
     public int getMonitorIntervalMs() {
         return monitorIntervalMs;

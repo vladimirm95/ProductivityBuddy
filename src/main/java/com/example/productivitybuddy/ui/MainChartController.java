@@ -2,7 +2,6 @@ package com.example.productivitybuddy.ui;
 
 import com.example.productivitybuddy.analytics.AnalyticsService;
 import com.example.productivitybuddy.executor.FileExecutorService;
-import com.example.productivitybuddy.main.DaemonThreadFactory;
 import com.example.productivitybuddy.main.Main;
 import com.example.productivitybuddy.model.ProcessInfo;
 import com.example.productivitybuddy.registry.ProcessRegistry;
@@ -24,7 +23,6 @@ import javafx.stage.FileChooser;
 import javafx.stage.Stage;
 
 import java.io.File;
-import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
@@ -112,9 +110,7 @@ public class MainChartController {
     }
 
     private void startUiRefresh() {
-        uiRefreshScheduler = Executors.newSingleThreadScheduledExecutor(
-                new DaemonThreadFactory("MainChart-UIRefresh")
-        );
+        uiRefreshScheduler = Executors.newSingleThreadScheduledExecutor();
 
         uiRefreshScheduler.scheduleAtFixedRate(
                 new Runnable() {
@@ -142,8 +138,7 @@ public class MainChartController {
         ProcessInfo selected =
                 processTable.getSelectionModel().getSelectedItem();
 
-        // Grupišemo po imenu — jedan red po imenu procesa
-        Map<String, ProcessInfo> byName = new LinkedHashMap<>();
+        Map<String, ProcessInfo> byName = new LinkedHashMap<>(); //isti redosled!!
         Map<String, Long> totalTime = new LinkedHashMap<>();
         Map<String, Double> maxCpu = new LinkedHashMap<>();
         Map<String, Long> totalRam = new LinkedHashMap<>();
@@ -165,7 +160,6 @@ public class MainChartController {
             }
         }
 
-        // Ažuriramo vrednosti na reprezentativnom objektu
         for (String name : byName.keySet()) {
             ProcessInfo rep = byName.get(name);
             rep.setCpuUsage(maxCpu.get(name));
@@ -175,7 +169,6 @@ public class MainChartController {
         tableData.clear();
         tableData.addAll(byName.values());
 
-        // Vraćamo selekciju
         if (selected != null) {
             for (ProcessInfo p : tableData) {
                 if (p.getOriginalName().equals(selected.getOriginalName())) {
@@ -191,7 +184,7 @@ public class MainChartController {
                 FXCollections.observableArrayList();
 
         for (Map.Entry<String, Long> entry : timeByCategory.entrySet()) {
-            // Preskačemo Uncategorized u grafikonu
+
             if (entry.getValue() > 0
                     && !entry.getKey().equals("Uncategorized")) {
                 pieData.add(new PieChart.Data(
@@ -294,14 +287,13 @@ public class MainChartController {
             stage.setTitle("Detalji: " + processInfo.getOriginalName());
             stage.setScene(scene);
 
-            // Gasimo scheduler ako korisnik zatvori X dugmetom
+
             stage.setOnCloseRequest(event -> controller.stopUiRefresh());
 
             stage.show();
 
         } catch (Exception e) {
-            System.err.println("Greška pri otvaranju ProcessDetailView: "
-                    + e.getMessage());
+            e.printStackTrace();
         }
     }
 
@@ -318,7 +310,6 @@ public class MainChartController {
             stage.setTitle("Kategorija: " + category);
             stage.setScene(scene);
 
-            // Gasimo scheduler ako korisnik zatvori X dugmetom
             stage.setOnCloseRequest(event -> controller.stopUiRefresh());
 
             stage.show();

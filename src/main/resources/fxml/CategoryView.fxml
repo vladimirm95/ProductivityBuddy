@@ -9,77 +9,65 @@
             fx:controller="com.example.productivitybuddy.ui.CategoryViewController"
             prefWidth="900" prefHeight="600">
 
-    <!-- ═══════════════════════════════════════ -->
-    <!-- VRH: Naziv kategorije                   -->
-    <!-- ═══════════════════════════════════════ -->
     <top>
         <VBox spacing="5">
             <VBox.margin>
                 <Insets top="15" right="15" bottom="10" left="15"/>
             </VBox.margin>
-
             <Label fx:id="labelCategoryTitle"
                    text="Kategorija"
                    style="-fx-font-size: 20px; -fx-font-weight: bold;"/>
-
             <Label fx:id="labelTotalTime"
                    text="Ukupno vreme: 0s"
                    style="-fx-font-size: 13px; -fx-text-fill: gray;"/>
-
             <Separator/>
         </VBox>
     </top>
 
-    <!-- ═══════════════════════════════════════ -->
-    <!-- CENTAR: Tabela + Bar Chart              -->
-    <!-- ═══════════════════════════════════════ -->
     <center>
         <HBox spacing="10">
             <HBox.margin>
-                <Insets top="10" right="10" bottom="10" left="10"/>
+                <Insets top="10" right="15" bottom="10" left="15"/>
             </HBox.margin>
 
-            <!-- Tabela procesa u ovoj kategoriji -->
+            <!-- LEVO: svi procesi kategorije -->
             <TableView fx:id="categoryTable" HBox.hgrow="ALWAYS">
                 <columns>
-                    <TableColumn fx:id="colName"     text="Ime procesa"  prefWidth="160"/>
-                    <TableColumn fx:id="colPid"      text="PID"          prefWidth="70"/>
-                    <TableColumn fx:id="colCpu"      text="CPU%"         prefWidth="70"/>
-                    <TableColumn fx:id="colRam"      text="RAM (MB)"     prefWidth="80"/>
-                    <TableColumn fx:id="colTime"     text="Vreme (s)"    prefWidth="90"/>
+                    <TableColumn fx:id="colName"  text="Ime procesa" prefWidth="160"/>
+                    <TableColumn fx:id="colPid"   text="PID"         prefWidth="70"/>
+                    <TableColumn fx:id="colCpu"   text="CPU%"        prefWidth="70"/>
+                    <TableColumn fx:id="colRam"   text="RAM (MB)"    prefWidth="80"/>
+                    <TableColumn fx:id="colTime"  text="Vreme (s)"   prefWidth="90"/>
                 </columns>
             </TableView>
 
-            <!-- Bar Chart: Top 10 po vremenu u ovoj kategoriji -->
-            <BarChart fx:id="barChart"
-                      prefWidth="380"
+            <!-- DESNO: Top 10 bar chart -->
+            <BarChart fx:id="barChart" HBox.hgrow="ALWAYS"
+                      title="Top 10"
                       animated="false">
                 <xAxis>
-                    <CategoryAxis fx:id="xAxis" label="Proces"/>
+                    <CategoryAxis label="Proces"/>
                 </xAxis>
                 <yAxis>
-                    <NumberAxis fx:id="yAxis" label="Vreme (s)"/>
+                    <NumberAxis label="Vreme (s)"/>
                 </yAxis>
             </BarChart>
 
         </HBox>
     </center>
 
-    <!-- ═══════════════════════════════════════ -->
-    <!-- DOLE: Back dugme                        -->
-    <!-- ═══════════════════════════════════════ -->
     <bottom>
-        <HBox spacing="10" alignment="CENTER_LEFT">
-            <HBox.margin>
-                <Insets top="5" right="15" bottom="15" left="15"/>
-            </HBox.margin>
-
+        <VBox>
             <Separator/>
-
-            <Button text="← Nazad"
-                    prefWidth="100"
-                    onAction="#onBack"/>
-        </HBox>
+            <HBox spacing="10" alignment="CENTER_LEFT">
+                <HBox.margin>
+                    <Insets top="10" right="15" bottom="15" left="15"/>
+                </HBox.margin>
+                <Button text="← Nazad"
+                        prefWidth="100"
+                        onAction="#onBack"/>
+            </HBox>
+        </VBox>
     </bottom>
 
 </BorderPane>

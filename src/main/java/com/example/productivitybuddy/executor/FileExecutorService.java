@@ -1,7 +1,6 @@
 package com.example.productivitybuddy.executor;
 
 import com.example.productivitybuddy.config.AppConfig;
-import com.example.productivitybuddy.main.DaemonThreadFactory;
 import com.example.productivitybuddy.model.ProcessInfo;
 import com.example.productivitybuddy.registry.ProcessRegistry;
 import com.google.gson.Gson;
@@ -22,25 +21,18 @@ import java.util.concurrent.Executors;
 import java.util.concurrent.TimeUnit;
 import java.util.concurrent.locks.ReentrantLock;
 
-/**
- * Upravlja svim operacijama sa fajlovima asinhrono.
- * selfWriting flag sprečava WatcherService da reaguje
- * na izmene koje je sama aplikacija napravila.
- */
 public class FileExecutorService {
 
     private static final FileExecutorService INSTANCE = new FileExecutorService();
 
-    private final ExecutorService executor = Executors.newSingleThreadExecutor(
-            new DaemonThreadFactory("FileExecutor-Thread")
-    );
+    private final ExecutorService executor = Executors.newSingleThreadExecutor();
+
     private final ProcessRegistry registry = ProcessRegistry.getInstance();
     private final AppConfig config = AppConfig.getInstance();
     private final Gson gson = new GsonBuilder().setPrettyPrinting().create();
     private final ReentrantLock fileLock = new ReentrantLock();
 
-    // Flag koji govori WatcherService-u da ignorišemo sopstveni upis
-    private volatile boolean selfWriting = false;
+    private volatile boolean selfWriting = false; //sprecavanje da reaguje na izmenew
 
     private FileExecutorService() {
     }
@@ -53,9 +45,8 @@ public class FileExecutorService {
         return selfWriting;
     }
 
-    // =========================================================
-    // SAVE
-    // =========================================================
+
+
 
     public void saveAsync() {
         executor.submit(new Runnable() {
@@ -76,21 +67,19 @@ public class FileExecutorService {
     }
 
     private void saveToFile(String filePath) {
-        // Označavamo sopstveni upis samo za mapping fajl
+
         boolean isMappingFile = filePath.equals(
                 new File(config.getMappingFile()).getAbsolutePath())
                 || filePath.equals(config.getMappingFile());
 
         if (isMappingFile) {
-            selfWriting = true;
+            selfWriting = true; //da WS ne luduje
         }
 
         fileLock.lock();
         try {
             List<ProcessInfo> allProcesses = registry.getAllProcesses();
 
-            // Grupišemo po imenu i sumiramo vreme
-            // (chrome ima više instanci sa različitim PID-ovima)
             Map<String, ProcessInfoDto> dtoMap = new LinkedHashMap<>();
 
             for (ProcessInfo processInfo : allProcesses) {
@@ -98,7 +87,7 @@ public class FileExecutorService {
                 String name = processInfo.getOriginalName();
 
                 if (dtoMap.containsKey(name)) {
-                    // Već postoji — samo dodajemo vreme
+                    // Vec postoji samo dodajemo vreme
                     ProcessInfoDto existing = dtoMap.get(name);
                     existing.totalTimeSeconds += processInfo.getTotalTimeSeconds();
                 } else {
@@ -121,15 +110,13 @@ public class FileExecutorService {
             writer.flush();
             writer.close();
 
-            System.out.println("Stanje sačuvano u: " + filePath);
+            System.out.println("Sacuvano u - " + filePath);
 
         } catch (IOException e) {
             System.err.println("Greška pri čuvanju stanja: " + e.getMessage());
         } finally {
             fileLock.unlock();
 
-            // Resetujemo selfWriting flag nakon što WatcherService
-            // ima dovoljno vremena da detektuje i preskoči izmenu
             if (isMappingFile) {
                 try {
                     Thread.sleep(500);
@@ -141,9 +128,6 @@ public class FileExecutorService {
         }
     }
 
-    // =========================================================
-    // LOAD
-    // =========================================================
 
     public void loadFromFileAsync(String filePath) {
         executor.submit(new Runnable() {
@@ -217,10 +201,6 @@ public class FileExecutorService {
         }
     }
 
-    // =========================================================
-    // SNAPSHOT
-    // =========================================================
-
     public void saveSnapshotAsync() {
         executor.submit(new Runnable() {
             @Override
@@ -245,7 +225,6 @@ public class FileExecutorService {
             String isoTimestamp = LocalDateTime.now()
                     .format(DateTimeFormatter.ofPattern("yyyy-MM-dd'T'HH:mm:ss'Z'"));
 
-            // Grupišemo po imenu za snapshot
             Map<String, ProcessInfo> byName = new LinkedHashMap<>();
             Map<String, Long> totalTime = new LinkedHashMap<>();
 
@@ -285,14 +264,11 @@ public class FileExecutorService {
         }
     }
 
-    // =========================================================
-    // SHUTDOWN
-    // =========================================================
 
     public void shutdownAndWait() {
         executor.shutdown();
         try {
-            boolean finished = executor.awaitTermination(30, TimeUnit.SECONDS);
+            boolean finished = executor.awaitTermination(30, TimeUnit.SECONDS); //maximalno
             if (finished) {
                 System.out.println("FileExecutorService uredno završio.");
             } else {

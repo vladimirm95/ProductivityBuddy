@@ -9,7 +9,6 @@ import java.util.concurrent.atomic.AtomicLong;
  */
 public class ProcessInfo {
 
-
     private final long pid;
     private final String originalName;
     private final long startTime;

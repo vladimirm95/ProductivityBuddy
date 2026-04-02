@@ -2,7 +2,6 @@ package com.example.productivitybuddy.analytics;
 
 import com.example.productivitybuddy.config.AppConfig;
 import com.example.productivitybuddy.executor.FileExecutorService;
-import com.example.productivitybuddy.main.DaemonThreadFactory;
 import com.example.productivitybuddy.model.ProcessInfo;
 import com.example.productivitybuddy.registry.ProcessRegistry;
 
@@ -18,9 +17,6 @@ import java.util.concurrent.Executors;
 import java.util.concurrent.ScheduledExecutorService;
 import java.util.concurrent.TimeUnit;
 
-/**
- * Pozadinska nit koja periodično računa statistiku i okida snapshot-ove.
- */
 public class AnalyticsService {
 
     private static final AnalyticsService INSTANCE = new AnalyticsService();
@@ -34,6 +30,7 @@ public class AnalyticsService {
 
     private final ConcurrentHashMap<String, Long> timeByCategory =
             new ConcurrentHashMap<>();
+
     private volatile List<ProcessInfo> top10Processes = new ArrayList<>();
 
     private final ConcurrentHashMap<LocalTime, Boolean> firedSnapshots =
@@ -48,9 +45,7 @@ public class AnalyticsService {
     }
 
     public void start() {
-        scheduler = Executors.newSingleThreadScheduledExecutor(
-                new DaemonThreadFactory("AnalyticsService-Scheduler")
-        );
+        scheduler = Executors.newSingleThreadScheduledExecutor();
 
         scheduler.scheduleAtFixedRate(
                 new Runnable() {
@@ -72,13 +67,9 @@ public class AnalyticsService {
             updateTop10(allProcesses);
             checkFixedSnapshotTimes();
         } catch (Exception e) {
-            System.err.println("Greška u AnalyticsService: " + e.getMessage());
+            System.err.println("greska u AnalyticsService: " + e.getMessage());
         }
     }
-
-    // =========================================================
-    // AGREGACIJA PO KATEGORIJAMA
-    // =========================================================
 
     private void aggregateTimeByCategory(List<ProcessInfo> allProcesses) {
         Map<String, Long> tempMap = new HashMap<>();
@@ -93,21 +84,16 @@ public class AnalyticsService {
                 tempMap.put(category, timeSeconds);
             }
         }
-
         timeByCategory.clear();
         timeByCategory.putAll(tempMap);
     }
-
-    // =========================================================
-    // TOP 10 — bez Uncategorized, grupisano po imenu
-    // =========================================================
 
     private void updateTop10(List<ProcessInfo> allProcesses) {
         Map<String, Long> timeByName = new HashMap<>();
         Map<String, ProcessInfo> representativeByName = new HashMap<>();
 
         for (ProcessInfo processInfo : allProcesses) {
-            // Preskačemo Uncategorized u Top 10
+
             if (processInfo.getCategory().equals("Uncategorized")) {
                 continue;
             }
@@ -141,17 +127,13 @@ public class AnalyticsService {
         top10Processes = new ArrayList<>(aggregated.subList(0, limit));
     }
 
-    // =========================================================
-    // FIKSNI SNAPSHOT TERMINI
-    // =========================================================
-
     private void checkFixedSnapshotTimes() {
         LocalTime now = LocalTime.now().withNano(0);
 
         // Resetujemo fired mapa svake minute
         LocalTime currentMinute = now.withSecond(0);
-        if (lastCheckedMinute == null
-                || !currentMinute.equals(lastCheckedMinute)) {
+        if (lastCheckedMinute == null || !currentMinute.equals(lastCheckedMinute)) {
+
             firedSnapshots.clear();
             lastCheckedMinute = currentMinute;
         }
@@ -161,7 +143,7 @@ public class AnalyticsService {
         for (LocalTime fixedTime : fixedTimes) {
             LocalTime fixedTimeNoNano = fixedTime.withNano(0);
 
-            // Proveravamo u opsegu ±2 sekunde zbog mogućeg kašnjenja schedulera
+            // Proveravamo u opsegu 2 sekunde zbog mogućeg kašnjenja schedulera
             boolean timeMatches = !now.isBefore(fixedTimeNoNano)
                     && now.isBefore(fixedTimeNoNano.plusSeconds(2));
 
@@ -173,18 +155,10 @@ public class AnalyticsService {
         }
     }
 
-    // =========================================================
-    // PERIODIČNI SNAPSHOT
-    // =========================================================
-
     public void triggerPeriodicSnapshot() {
         System.out.println("Periodični snapshot okidan.");
         fileExecutorService.saveSnapshotAsync();
     }
-
-    // =========================================================
-    // GETTERI
-    // =========================================================
 
     public Map<String, Long> getTimeByCategory() {
         return new HashMap<>(timeByCategory);

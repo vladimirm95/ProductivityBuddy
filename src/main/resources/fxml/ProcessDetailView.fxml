@@ -8,9 +8,6 @@
             fx:controller="com.example.productivitybuddy.ui.ProcessDetailController"
             prefWidth="500" prefHeight="500">
 
-    <!-- ═══════════════════════════════════════ -->
-    <!-- VRH: Naziv procesa                      -->
-    <!-- ═══════════════════════════════════════ -->
     <top>
         <VBox spacing="5">
             <VBox.margin>
@@ -29,9 +26,6 @@
         </VBox>
     </top>
 
-    <!-- ═══════════════════════════════════════ -->
-    <!-- CENTAR: Metrike i akcije                -->
-    <!-- ═══════════════════════════════════════ -->
     <center>
         <VBox spacing="15">
             <VBox.margin>
@@ -98,7 +92,7 @@
                         onAction="#onSetAlias"/>
             </HBox>
 
-            <!-- Promena kategorije -->
+
             <HBox spacing="10" alignment="CENTER_LEFT">
                 <Label text="Kategorija:"
                        style="-fx-font-weight: bold;"/>
@@ -110,9 +104,6 @@
         </VBox>
     </center>
 
-    <!-- ═══════════════════════════════════════ -->
-    <!-- DOLE: Akcije i Back dugme               -->
-    <!-- ═══════════════════════════════════════ -->
     <bottom>
         <VBox spacing="10">
             <VBox.margin>
