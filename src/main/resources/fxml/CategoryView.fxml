@@ -7,7 +7,7 @@
 
 <BorderPane xmlns:fx="http://javafx.com/fxml"
             fx:controller="com.example.productivitybuddy.ui.CategoryViewController"
-            prefWidth="900" prefHeight="600">
+            prefWidth="900" prefHeight="800">
 
     <top>
         <VBox spacing="5">
@@ -25,13 +25,13 @@
     </top>
 
     <center>
-        <HBox spacing="10">
-            <HBox.margin>
+        <VBox spacing="10">
+            <VBox.margin>
                 <Insets top="10" right="15" bottom="10" left="15"/>
-            </HBox.margin>
+            </VBox.margin>
 
-            <!-- LEVO: svi procesi kategorije -->
-            <TableView fx:id="categoryTable" HBox.hgrow="ALWAYS">
+
+            <TableView fx:id="categoryTable" VBox.vgrow="ALWAYS">
                 <columns>
                     <TableColumn fx:id="colName"  text="Ime procesa" prefWidth="160"/>
                     <TableColumn fx:id="colPid"   text="PID"         prefWidth="70"/>
@@ -41,8 +41,8 @@
                 </columns>
             </TableView>
 
-            <!-- DESNO: Top 10 bar chart -->
-            <BarChart fx:id="barChart" HBox.hgrow="ALWAYS"
+
+            <BarChart fx:id="barChart" VBox.vgrow="ALWAYS"
                       title="Top 10"
                       animated="false">
                 <xAxis>
@@ -53,7 +53,7 @@
                 </yAxis>
             </BarChart>
 
-        </HBox>
+        </VBox>
     </center>
 
     <bottom>

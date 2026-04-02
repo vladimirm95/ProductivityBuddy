@@ -3,10 +3,6 @@ package com.example.productivitybuddy.model;
 import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.concurrent.atomic.AtomicLong;
 
-/**
- * Predstavlja jedan praćeni proces u aplikaciji.
- * Koristi atomic tipove jer više niti čita/menja ove vrednosti.
- */
 public class ProcessInfo {
 
     private final long pid;
@@ -34,16 +30,16 @@ public class ProcessInfo {
         this.category = "Uncategorized";
         this.sessionStartTime.set(System.currentTimeMillis());
     }
-    //ukupno
+
     public long getAccumulatedTimeSeconds() {
         if (trackingFrozen.get()) {
             return totalTimeSeconds.get();
-        }
+        }                                       //stoperica
         long sessionSeconds =
                 (System.currentTimeMillis() - sessionStartTime.get()) / 1000;
         return totalTimeSeconds.get() + sessionSeconds;
     }
-   //pri save i shutdown
+   //klik
     public void flushSessionTime() {
         if (!trackingFrozen.get()) {
             long now = System.currentTimeMillis();
@@ -113,6 +109,10 @@ public class ProcessInfo {
 
     public void setTotalTimeSeconds(long value) {
         this.totalTimeSeconds.set(value);
+    }
+
+    public long getStartTime() {
+        return startTime;
     }
 
     @Override

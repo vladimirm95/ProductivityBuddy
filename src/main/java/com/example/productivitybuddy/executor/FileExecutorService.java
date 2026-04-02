@@ -77,9 +77,9 @@ public class FileExecutorService {
         }
 
         fileLock.lock();
+
         try {
             List<ProcessInfo> allProcesses = registry.getAllProcesses();
-
             Map<String, ProcessInfoDto> dtoMap = new LinkedHashMap<>();
 
             for (ProcessInfo processInfo : allProcesses) {
@@ -113,7 +113,7 @@ public class FileExecutorService {
             System.out.println("Sacuvano u - " + filePath);
 
         } catch (IOException e) {
-            System.err.println("Greška pri čuvanju stanja: " + e.getMessage());
+            System.err.println("greska pri cuvanju stanja: " + e.getMessage());
         } finally {
             fileLock.unlock();
 
@@ -149,9 +149,9 @@ public class FileExecutorService {
 
     private void loadFromFile(String filePath) {
         File file = new File(filePath);
+
         if (!file.exists()) {
-            System.out.println("Fajl ne postoji: " + filePath
-                    + " — počinjemo sa praznim stanjem.");
+            System.out.println("Fajl ne postoji: " + filePath);
             return;
         }
 
@@ -169,7 +169,7 @@ public class FileExecutorService {
 
             for (ProcessInfoDto dto : wrapper.processes) {
                 if (dto.originalName == null) {
-                    continue; // Preskačemo null unose
+                    continue;
                 }
 
                 ProcessInfo existing = registry.getProcess(dto.originalName);
@@ -180,22 +180,22 @@ public class FileExecutorService {
                     existing.setTotalTimeSeconds(dto.totalTimeSeconds);
                     existing.setTrackingFrozen(dto.isTrackingFreezed);
 
-                    // Ažuriramo i deljene mape u registry-ju
+                    // AZURIRANJE SVEGA I ostalih
                     registry.setCategoryForName(dto.originalName, dto.category);
                     if (dto.aliasName != null) {
                         registry.setAliasForName(dto.originalName, dto.aliasName);
                     }
                 } else {
                     registry.addPendingMapping(dto.originalName, dto);
-                    System.out.println("Pending mapping sačuvan za: "
+                    System.out.println("Pending mapping sacuvan za: "
                             + dto.originalName);
                 }
             }
 
-            System.out.println("Stanje učitano iz: " + filePath);
+            System.out.println("Stanje ucitano iz: " + filePath);
 
         } catch (IOException e) {
-            System.err.println("Greška pri učitavanju stanja: " + e.getMessage());
+            System.err.println("greska pri ucitavanju stanja: " + e.getMessage());
         } finally {
             fileLock.unlock();
         }
@@ -254,11 +254,10 @@ public class FileExecutorService {
 
             writer.flush();
             writer.close();
-
-            System.out.println("Snapshot sačuvan: " + fileName);
+            System.out.println("Snapshot sacuvan: " + fileName);
 
         } catch (IOException e) {
-            System.err.println("Greška pri čuvanju snapshot-a: " + e.getMessage());
+            System.err.println("Greska pri cuvanju snapshota: " + e.getMessage());
         } finally {
             fileLock.unlock();
         }
@@ -270,12 +269,12 @@ public class FileExecutorService {
         try {
             boolean finished = executor.awaitTermination(30, TimeUnit.SECONDS); //maximalno
             if (finished) {
-                System.out.println("FileExecutorService uredno završio.");
+                System.out.println("FileExecutorService uredno zavrsio.");
             } else {
-                System.err.println("FileExecutorService nije završio u roku!");
+                System.err.println("FileExecutorService nije zavrsio u roku!");
             }
         } catch (InterruptedException e) {
-            System.err.println("Čekanje prekinuto: " + e.getMessage());
+            System.err.println("Cekanje prekinuto: " + e.getMessage());
             Thread.currentThread().interrupt();
         }
     }

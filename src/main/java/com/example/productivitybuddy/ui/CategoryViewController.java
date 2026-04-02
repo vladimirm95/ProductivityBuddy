@@ -55,7 +55,7 @@ public class CategoryViewController {
     public void setCategory(String category) {
         this.category = category;
         labelCategoryTitle.setText("Kategorija: " + category);
-        barChart.setTitle("Top 10 — " + category);
+        barChart.setTitle("Top 10 - " + category);
         startUiRefresh();
     }
 
@@ -129,10 +129,10 @@ public class CategoryViewController {
     }
 
     private List<ProcessInfo> aggregateByName(List<ProcessInfo> processes) {
-        Map<String, ProcessInfo> byName = new LinkedHashMap<>();
         Map<String, Long> totalTime = new LinkedHashMap<>();
         Map<String, Double> maxCpu = new LinkedHashMap<>();
         Map<String, Long> totalRam = new LinkedHashMap<>();
+        Map<String, ProcessInfo> byName = new LinkedHashMap<>();
 
         for (ProcessInfo p : processes) {
             String name = p.getOriginalName();
@@ -142,23 +142,30 @@ public class CategoryViewController {
                 maxCpu.put(name, p.getCpuUsage());
                 totalRam.put(name, p.getRamUsageMB());
             } else {
-                totalTime.put(name,
-                        totalTime.get(name) + p.getAccumulatedTimeSeconds());
-                maxCpu.put(name,
-                        Math.max(maxCpu.get(name), p.getCpuUsage()));
-                totalRam.put(name,
-                        totalRam.get(name) + p.getRamUsageMB());
+                totalTime.put(name, totalTime.get(name) + p.getAccumulatedTimeSeconds());
+                maxCpu.put(name, Math.max(maxCpu.get(name), p.getCpuUsage()));
+                totalRam.put(name, totalRam.get(name) + p.getRamUsageMB());
             }
         }
-
+        // KOPIJE
+        List<ProcessInfo> result = new ArrayList<>();
         for (String name : byName.keySet()) {
-            ProcessInfo rep = byName.get(name);
-            rep.setCpuUsage(maxCpu.get(name));
-            rep.setRamUsageMB(totalRam.get(name));
-            rep.setTotalTimeSeconds(totalTime.get(name));
+            ProcessInfo original = byName.get(name);
+            ProcessInfo copy = new ProcessInfo(
+                    original.getPid(),
+                    original.getOriginalName(),
+                    original.getStartTime()
+            );
+            copy.setAliasName(original.getAliasName());
+            copy.setCategory(original.getCategory());
+            copy.setCpuUsage(maxCpu.get(name));
+            copy.setRamUsageMB(totalRam.get(name));
+            copy.setTotalTimeSeconds(totalTime.get(name));
+            copy.setTrackingFrozen(original.isTrackingFrozen());
+            result.add(copy);
         }
 
-        return new ArrayList<>(byName.values());
+        return result;
     }
 
     private List<ProcessInfo> sortByTime(List<ProcessInfo> processes) {

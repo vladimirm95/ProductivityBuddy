@@ -26,16 +26,15 @@ public class WatcherConsumer implements Runnable {
     public void run() {
         while (running) {
             try {
-                // poll(1s) da mogu da proverim running
-                Path changed = queue.poll(1, TimeUnit.SECONDS);
 
+                Path changed = queue.poll(1, TimeUnit.SECONDS);
                 if (changed == null) continue;
 
                 //dok zavrsi pisanje fajla
                 Thread.sleep(200);
 
                 if (fileExecutorService.isSelfWriting()) {
-                    System.out.println("WatcherConsumer: ignorišemo sopstveni upis.");
+                    System.out.println("WatcherConsumer: ignorisi, app je pisala!!");
                     continue;
                 }
 

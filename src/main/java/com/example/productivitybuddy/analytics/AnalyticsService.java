@@ -130,7 +130,6 @@ public class AnalyticsService {
     private void checkFixedSnapshotTimes() {
         LocalTime now = LocalTime.now().withNano(0);
 
-        // Resetujemo fired mapa svake minute
         LocalTime currentMinute = now.withSecond(0);
         if (lastCheckedMinute == null || !currentMinute.equals(lastCheckedMinute)) {
 
@@ -143,7 +142,6 @@ public class AnalyticsService {
         for (LocalTime fixedTime : fixedTimes) {
             LocalTime fixedTimeNoNano = fixedTime.withNano(0);
 
-            // Proveravamo u opsegu 2 sekunde zbog mogućeg kašnjenja schedulera
             boolean timeMatches = !now.isBefore(fixedTimeNoNano)
                     && now.isBefore(fixedTimeNoNano.plusSeconds(2));
 
@@ -156,7 +154,7 @@ public class AnalyticsService {
     }
 
     public void triggerPeriodicSnapshot() {
-        System.out.println("Periodični snapshot okidan.");
+        System.out.println("Periodicni snapshot ospaljen.");
         fileExecutorService.saveSnapshotAsync();
     }
 

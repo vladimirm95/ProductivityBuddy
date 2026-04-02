@@ -37,8 +37,9 @@ public class Main extends Application {
             Thread.currentThread().interrupt();
         }
 
-        //ucitavanje stanja iz json
+
         FileExecutorService.getInstance().loadDefaultAsync();
+
 
         WatcherService.getInstance().start();
         AnalyticsService.getInstance().start();
@@ -89,11 +90,8 @@ public class Main extends Application {
                         snapshotScheduler.shutdown();
                     }
 
-                    // Upisujemo finalno stanje u process_info.json
                     FileExecutorService.getInstance().saveAsync();
 
-                    // Čekamo da FileExecutorService završi upis
-                    // (shutdown() + awaitTermination() — NE shutdownNow())
                     FileExecutorService.getInstance().shutdownAndWait();
 
                     System.out.println("Dovidjenja!");
@@ -118,7 +116,7 @@ public class Main extends Application {
     public static Main getInstance() {
         return instance;
     }
-
+    
     public static void main(String[] args) {
         launch(args);
     }

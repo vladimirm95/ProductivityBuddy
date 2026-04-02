@@ -96,9 +96,14 @@ public class ProcessScanTask extends RecursiveAction {
         ProcessInfo existing = registry.getProcess(processName, pid);
 
         if (existing != null) {
-            // azuriram
-            existing.setCpuUsage(cpuUsage);
-            existing.setRamUsageMB(ramUsageMB);
+            if (existing.getStartTime() != startTime) {
+                registry.removeProcess(processName, pid);
+                existing = null;
+            } else {
+                // azuriram
+                existing.setCpuUsage(cpuUsage);
+                existing.setRamUsageMB(ramUsageMB);
+            }
 
         } else {
 
@@ -106,7 +111,7 @@ public class ProcessScanTask extends RecursiveAction {
             newProcess.setCpuUsage(cpuUsage);
             newProcess.setRamUsageMB(ramUsageMB);
 
-            // Proveravam pending
+
             ProcessInfoDto pending = registry.getPendingMapping(processName);
             if (pending != null) {
                 newProcess.setAliasName(pending.aliasName);

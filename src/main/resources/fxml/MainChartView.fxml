@@ -9,24 +9,20 @@
             fx:controller="com.example.productivitybuddy.ui.MainChartController"
             prefWidth="1000" prefHeight="700">
 
-    <!-- ═══════════════════════════════════════ -->
-    <!-- VRHU: Naslov                            -->
-    <!-- ═══════════════════════════════════════ -->
+
     <top>
         <Label text="Productivity Buddy"
                style="-fx-font-size: 22px; -fx-font-weight: bold; -fx-padding: 15px;"/>
     </top>
 
-    <!-- ═══════════════════════════════════════ -->
-    <!-- CENTAR: Tabela + Pie Chart              -->
-    <!-- ═══════════════════════════════════════ -->
+
     <center>
         <HBox spacing="10">
             <HBox.margin>
                 <Insets top="10" right="10" bottom="10" left="10"/>
             </HBox.margin>
 
-            <!-- Tabela procesa -->
+
             <TableView fx:id="processTable" HBox.hgrow="ALWAYS">
                 <columns>
                     <TableColumn fx:id="colName"     text="Ime procesa" prefWidth="160"/>
@@ -38,7 +34,7 @@
                 </columns>
             </TableView>
 
-            <!-- Pie Chart -->
+
             <PieChart fx:id="pieChart"
                       title="Raspodela vremena"
                       prefWidth="300"
@@ -46,16 +42,13 @@
         </HBox>
     </center>
 
-    <!-- ═══════════════════════════════════════ -->
-    <!-- DOLE: Statistike + Dugmad              -->
-    <!-- ═══════════════════════════════════════ -->
+
     <bottom>
         <VBox spacing="10">
             <VBox.margin>
                 <Insets top="5" right="10" bottom="10" left="10"/>
             </VBox.margin>
 
-            <!-- Statistike po kategorijama -->
             <HBox spacing="20" alignment="CENTER_LEFT">
 
                 <Label text="Work:" style="-fx-font-weight: bold;"/>
@@ -76,11 +69,11 @@
 
             </HBox>
 
-            <!-- Separator -->
+
             <Separator/>
 
-            <!-- Dugmad: Save, Load, Shutdown -->
-            <HBox spacing="15" alignment="CENTER_RIGHT">
+
+            <HBox spacing="15" alignment="CENTER_LEFT">
                 <Button fx:id="btnSave"     text="Save"
                         prefWidth="100" onAction="#onSave"/>
                 <Button fx:id="btnLoad"     text="Load"

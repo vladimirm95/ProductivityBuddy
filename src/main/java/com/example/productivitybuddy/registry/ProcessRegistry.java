@@ -7,31 +7,18 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.concurrent.ConcurrentHashMap;
 
-/**
- * KLJUČNA PROMENA: Mapa ima DVA nivoa:
- *   - nameMap: ime procesa → lista PID-ova (za chrome, svchost itd.)
- *   - processMap: "ime_PID" → ProcessInfo (jedinstven ključ)
- *
- * Kategorija/alias se čuva PO IMENU (kao što JSON zahteva),
- * ali se svaki proces prati zasebno po PID-u.
- */
 public class ProcessRegistry {
 
     private static final ProcessRegistry INSTANCE = new ProcessRegistry();
 
-    // Ključ: "ime_pid" npr. "chrome_62008"
-    private final ConcurrentHashMap<String, ProcessInfo> processMap
-            = new ConcurrentHashMap<>();
 
-    //"chrome" procesi dele istu kategoriju
-    private final ConcurrentHashMap<String, String> categoryByName
-            = new ConcurrentHashMap<>();
-    private final ConcurrentHashMap<String, String> aliasByName
-            = new ConcurrentHashMap<>();
+    private final ConcurrentHashMap<String, ProcessInfo> processMap = new ConcurrentHashMap<>();
 
-    //iz JSON
-    private final ConcurrentHashMap<String, ProcessInfoDto> pendingMappings
-            = new ConcurrentHashMap<>();
+    private final ConcurrentHashMap<String, String> categoryByName = new ConcurrentHashMap<>();
+
+    private final ConcurrentHashMap<String, String> aliasByName = new ConcurrentHashMap<>();
+
+    private final ConcurrentHashMap<String, ProcessInfoDto> pendingMappings = new ConcurrentHashMap<>();
 
     private ProcessRegistry() {
     }
@@ -39,6 +26,8 @@ public class ProcessRegistry {
     public static ProcessRegistry getInstance() {
         return INSTANCE;
     }
+
+
 
     private String makeKey(String name, long pid) {
         return name + "_" + pid;
@@ -65,7 +54,6 @@ public class ProcessRegistry {
         return processMap.get(makeKey(name, pid));
     }
 
-
     public ProcessInfo getProcess(String originalName) {
         for (ProcessInfo p : processMap.values()) {
             if (p.getOriginalName().equals(originalName)) {
@@ -78,12 +66,13 @@ public class ProcessRegistry {
     public void removeProcess(String name, long pid) {
         processMap.remove(makeKey(name, pid));
     }
+
     //kopija
     public List<ProcessInfo> getAllProcesses() {
         return new ArrayList<>(processMap.values());
     }
 
-   //svi chrome npr postaju work
+
     public void setCategoryForName(String name, String category) {
         categoryByName.put(name, category);
 
@@ -103,7 +92,6 @@ public class ProcessRegistry {
             }
         }
     }
-
 
     public void addPendingMapping(String name, ProcessInfoDto dto) {
         pendingMappings.put(name, dto);

@@ -16,24 +16,28 @@
 
             <Label fx:id="labelProcessName"
                    text="Naziv procesa"
-                   style="-fx-font-size: 20px; -fx-font-weight: bold;"/>
+                   style="-fx-font-size: 20px; -fx-font-weight: bold;"
+                   maxWidth="Infinity"
+                   alignment="CENTER"/>
 
             <Label fx:id="labelPid"
                    text="PID: "
-                   style="-fx-font-size: 13px; -fx-text-fill: gray;"/>
+                   style="-fx-font-size: 13px; -fx-text-fill: gray;"
+                   maxWidth="Infinity"
+                   alignment="CENTER"/>
 
             <Separator/>
         </VBox>
     </top>
 
     <center>
-        <VBox spacing="15">
+        <VBox spacing="15" alignment="CENTER">
             <VBox.margin>
                 <Insets top="10" right="15" bottom="10" left="15"/>
             </VBox.margin>
 
-            <!-- Metrike u realnom vremenu -->
-            <GridPane hgap="20" vgap="10">
+
+            <GridPane hgap="20" vgap="10" alignment="CENTER">
 
                 <Label text="CPU Usage:"
                        style="-fx-font-weight: bold;"
@@ -81,8 +85,8 @@
 
             <Separator/>
 
-            <!-- Alias -->
-            <HBox spacing="10" alignment="CENTER_LEFT">
+
+            <HBox spacing="10" alignment="CENTER">
                 <Label text="Alias ime:"
                        style="-fx-font-weight: bold;"/>
                 <TextField fx:id="fieldAlias"
@@ -93,7 +97,7 @@
             </HBox>
 
 
-            <HBox spacing="10" alignment="CENTER_LEFT">
+            <HBox spacing="10" alignment="CENTER">
                 <Label text="Kategorija:"
                        style="-fx-font-weight: bold;"/>
                 <ComboBox fx:id="comboCategory" prefWidth="150"/>
@@ -112,7 +116,7 @@
 
             <Separator/>
 
-            <HBox spacing="10" alignment="CENTER_LEFT">
+            <HBox spacing="10" alignment="CENTER">
 
                 <Button fx:id="btnFreeze"
                         text="Freeze Tracking"

@@ -10,7 +10,6 @@ import java.nio.file.WatchService;
 import java.util.concurrent.BlockingQueue;
 import java.util.concurrent.TimeUnit;
 
-//izmena -stavlja u queue
 public class WatcherProducer implements Runnable {
 
     private final BlockingQueue<Path> queue;
@@ -28,18 +27,18 @@ public class WatcherProducer implements Runnable {
 
     @Override
     public void run() {
-        WatchService watchService = null;
+        WatchService watchService = null; //na ctrls nece biti (os javi)
 
         try {
             watchService = FileSystems.getDefault().newWatchService();
             directoryPath.register(watchService, StandardWatchEventKinds.ENTRY_MODIFY);
 
-            System.out.println("WatcherProducer prati direktorijum: " + directoryPath);
+            //System.out.println("WatcherProducer prati direktorijum: " + directoryPath);
 
             while (running) {
                 WatchKey watchKey;
                 try {
-                    // poll sa timeout — omogućava proveru running flaga
+
                     watchKey = watchService.poll(1, TimeUnit.SECONDS);
                 } catch (InterruptedException e) {
                     Thread.currentThread().interrupt();
@@ -54,19 +53,16 @@ public class WatcherProducer implements Runnable {
                     WatchEvent<Path> pathEvent = (WatchEvent<Path>) event;
                     Path changedPath = pathEvent.context();
 
-                    // Filtriramo — samo process_info.json
-                    if (changedPath.getFileName().toString().equals(watchedFileName)) {
+                    if (changedPath.getFileName().toString().equals(watchedFileName)) {//SVE FAJLOVE PAZI!!
                         System.out.println("WatcherProducer: detektovana izmena u "
                                 + watchedFileName);
 
-                        // offer() ne blokira ako je queue pun — samo preskačemo
                         boolean added = queue.offer(directoryPath.resolve(changedPath));
                         if (!added) {
                             System.out.println("WatcherProducer: queue pun, preskačemo event.");
                         }
                     }
                 }
-
                 boolean valid = watchKey.reset();
                 if (!valid) {
                     System.err.println("WatcherProducer: WatchKey više nije validan.");
@@ -75,7 +71,7 @@ public class WatcherProducer implements Runnable {
             }
 
         } catch (IOException e) {
-            System.err.println("WatcherProducer greška: " + e.getMessage());
+            System.err.println("WatcherProducer: " + e.getMessage());
         } finally {
             if (watchService != null) {
                 try {
