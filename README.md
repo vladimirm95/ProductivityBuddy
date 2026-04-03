@@ -8,27 +8,27 @@ The application helps users understand how they spend time on their computer by 
 
 ##  Features
 
--  **Process Monitoring**
+**Process Monitoring**
   - Real-time scanning of active system processes
   - Tracks CPU and memory usage
 
--  **Time Tracking**
+**Time Tracking**
   - Measures how long each process is active
   - Aggregates time per application and category
 
--  **Analytics & Visualization**
+**Analytics & Visualization**
   - Pie chart by category
   - Bar chart by applications
   - Detailed process view
 
--  **Data Persistence**
+**Data Persistence**
   - Save and load application state (JSON)
   - Periodic CSV snapshots
 
--  **File Watching**
+**File Watching**
   - Automatically reacts to file changes using `WatchService`
 
--  **Concurrency**
+**Concurrency**
   - `ScheduledExecutorService` for periodic tasks
   - `ForkJoinPool` for parallel processing
   - Producer-consumer pattern with `BlockingQueue`
